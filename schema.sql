@@ -31,7 +31,7 @@ CREATE TABLE posts (
 );
 -- SE INSERTAN 5 POSTS EN LA TABLA POSTS.
 INSERT INTO posts (titulo, contenido, fecha_creacion, fecha_actualizacion, destacado, usuario_id) VALUES
-  ('Guia inicial', 'Contenido', '2026-01-10 10:00:00', '2026-01-10 10:00:00', true, 1),
+  ('Guia inicial', 'Primeros pasos en SQL', '2026-01-10 10:00:00', '2026-01-10 10:00:00', true, 1),
   ('Novedades', 'Nuevas Tecnologias', '2026-01-12 11:30:00', '2026-01-12 11:30:00', false, 1),
   ('Tips de SQL', 'Atajos y mejores prácticas', '2026-01-15 09:15:00', '2026-01-15 09:15:00', true, 2),
   ('Consultas JOIN', 'Operaciones de unión entre tablas', '2026-01-18 16:45:00', '2026-01-18 16:45:00', false, 2),
