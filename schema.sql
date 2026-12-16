@@ -55,7 +55,10 @@ INSERT INTO comentarios (contenido, fecha_creacion, usuario_id, post_id) VALUES
   ('Esperando mas temas', '2026-01-13 17:40:00', 2, 2);
 
 -- 2) Cruza los datos de la tabla usuarios y posts, mostrando las siguientes columnas: nombre y email del usuario junto al título y contenido del post.
-SELECT usuarios.nombre, usuarios.correo, posts.titulo, posts.contenido FROM usuarios INNER JOIN posts ON usuarios.id = posts.usuario_id;
+SELECT usuarios.nombre, usuarios.correo, posts.titulo, posts.contenido
+ FROM usuarios 
+ INNER JOIN posts 
+ ON usuarios.id = posts.usuario_id;
 
 
 
@@ -67,24 +70,24 @@ ON usuarios.id = posts.usuario_id
 WHERE usuarios.rol = 'administrador';
 
 -- 4) Cuenta la cantidad de posts de cada usuario. La tabla resultante debe mostrar el id e email del usuario junto con la cantidad de posts de cada usuario.
-SELECT usuarios.id, usuarios.email, COUNT(posts.id) AS cantidad_posts
+SELECT usuarios.id, usuarios.correo, COUNT(posts.id) AS cantidad_posts
 FROM usuarios
 LEFT JOIN posts ON usuarios.id = posts.usuario_id
-GROUP BY usuarios.id, usuarios.email;
+GROUP BY usuarios.id, usuarios.correo;
 
 -- 5) Muestra el email del usuario que ha creado más posts. Aquí la tabla resultante tiene un único registro y muestra solo el email.
-SELECT usuarios.email
+SELECT usuarios.correo
 FROM usuarios
 INNER JOIN posts ON usuarios.id = posts.usuario_id
-GROUP BY usuarios.id, usuarios.email
+GROUP BY usuarios.id, usuarios.correo     
 ORDER BY COUNT(posts.id) DESC
 LIMIT 1;
 
 -- 6) Muestra la fecha del último post de cada usuario.
-SELECT usuarios.id, usuarios.email, MAX(posts.fecha_creacion) AS fecha_ultimo_post
+SELECT usuarios.id, usuarios.correo, MAX(posts.fecha_creacion) AS fecha_ultimo_post
 FROM usuarios
 LEFT JOIN posts ON usuarios.id = posts.usuario_id 
-GROUP BY usuarios.id, usuarios.email;
+GROUP BY usuarios.id, usuarios.correo;
 
 -- 7) Muestra el título y contenido del post (artículo) con más comentarios
 SELECT posts.titulo, posts.contenido
@@ -95,13 +98,13 @@ ORDER BY COUNT(comentarios.id) DESC
 LIMIT 1;
 
 -- 8) Muestra en una tabla el título de cada post, el contenido de cada post y el contenidode cada comentario asociado a los posts mostrados, junto con el email del usuario que lo escribió.
-SELECT posts.titulo, posts.contenido AS contenido_post, comentarios.contenido AS contenido_comentario, usuarios.email
+SELECT posts.titulo, posts.contenido AS contenido_post, comentarios.contenido AS contenido_comentario, usuarios.correo
 FROM posts
 INNER JOIN comentarios ON posts.id = comentarios.post_id
 INNER JOIN usuarios ON comentarios.usuario_id = usuarios.id;
 
 -- 9) Muestra el contenido del último comentario de cada usuario.
-SELECT usuarios.id, usuarios.email, comentarios.contenido 
+SELECT usuarios.id, usuarios.correo, comentarios.contenido 
 FROM comentarios 
 INNER JOIN usuarios ON comentarios.usuario_id = usuarios.id
 WHERE comentarios.fecha_creacion IN (
@@ -111,7 +114,7 @@ WHERE comentarios.fecha_creacion IN (
 );
 
 -- 10 ) Muestra los emails de los usuarios que no han escrito ningún comentario.
-SELECT usuarios.email
+SELECT usuarios.correo
 FROM usuarios
 LEFT JOIN comentarios ON usuarios.id = comentarios.usuario_id
 WHERE comentarios.id IS NULL;
