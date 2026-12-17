@@ -4,9 +4,9 @@ Este repositorio contiene el desarrollo del desafío práctico sobre **Consultas
 
 ## 🛠️ Tecnologías Utilizadas
 
-- **Motor de Base de Datos:** PostgreSQL
-- **Consola:** `psql` / pgAdmin
-- **Control de Versiones:** Git & GitHub
+### 🛠️ Tecnologías Utilizadas
+
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-1E293B?style=flat-square&logo=postgresql&logoColor=417598) ![psql / pgAdmin](https://img.shields.io/badge/psql%20%2F%20pgAdmin-1E293B?style=flat-square&logo=postgresql&logoColor=417598) ![Git & GitHub](https://img.shields.io/badge/Git%20%26%20GitHub-1E293B?style=flat-square&logo=github&logoColor=white)
 
 ---
 
