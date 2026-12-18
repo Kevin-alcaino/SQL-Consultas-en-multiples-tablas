@@ -10,13 +10,13 @@ Este repositorio contiene el desarrollo del desafío práctico sobre **Consultas
 
 ## 🗄️ Estructura y Carga de Datos.
 
-Para replicar el entorno y ejecutar las consultas, primero se crea la base de datos `Desafio3_Kevin_ALcaino_997`, se definen las tablas `usuarios`, `posts` y `comentarios` y se insertan los registros iniciales:
+Para replicar el entorno y ejecutar las consultas, primero se crea la base de datos `Desafio3_Kevin_ALcaino_997`, se definen las tablas `usuarios`, `posts` y `comentarios` y se insertan los registros 
+### 1.CREACIÓN DE TABLAS USUARIOS, POSTS Y COMENTARIOS.
 
 ```sql
 CREATE DATABASE Desafio3_Kevin_ALcaino_997;
 --\c Desafio3_Kevin_ALcaino_997;
 
--- 1) CREACIÓN DE TABLAS USUARIOS, POSTS Y COMENTARIOS.
 
 -- TABLA USUARIOS: id, correo, nombre, apellido, rol.
 CREATE TABLE usuarios (
